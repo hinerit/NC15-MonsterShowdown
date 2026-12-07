@@ -1,0 +1,533 @@
+@font-face {
+    font-family: 'serif';
+    src: url('/fonts/KiwiSoda.ttf') format('ttf');
+    font-weight: normal;
+    font-style: normal;
+}
+h1,h2,h3,h4,h5,h6{
+    font-family:'KiwiSoda', serif;
+}
+h1{
+    font-size: 5rem;
+}
+h2{
+    font-size: 3.5rem;
+}
+h3{
+    font-size: 3rem;
+}
+h4{
+    font-size: 2.5rem;
+}
+h5{
+    color: #FFFFFF;
+    font-size: 2rem;
+}
+h6{
+    color: #A9FFB7;
+    font-size: 1.5rem;
+}
+a {
+    font-family: 'Montserrat', sans-serif;
+    color: #FFFFFF;
+    text-decoration: none;
+}
+p{
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.5rem;
+    color: #FFFFFF;
+}
+.button{
+    font-family: 'Montserrat', sans-serif;
+    padding:15px 25px;
+    background-color: #202020;
+    border-radius: 25px;
+    border: 2px #A9FFB7;
+}
+.button:hover{
+    background-color: #303030 ;
+}
+/*HEADER*/
+header{
+    height: 100px;
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    background-color: #202020;
+}
+nav{
+    display: flex;
+}
+nav li{
+    margin:0 20px;
+    text-decoration: none;
+    list-style: none;
+}
+.dropdown-caller{
+    width: 10px;
+}
+.logo-header img{
+    height: 60px;
+    width: auto;
+}
+.dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #202020;
+    border-radius: 8px;
+    min-width: 180px;
+    z-index: 200;
+    padding: 6px 0;
+}
+.nav-item-1:hover .dropdown, .user-info:hover .dropdown {
+    display: block;
+}
+.dropdown a {
+    display: block;
+    padding: 9px 18px;
+    font-size: 0.85rem;
+    transition: background 0.22s ease;
+}
+.dropdown a:hover {
+    background: rgba(00,200,0,0.18);
+    color: #FFFFFF;
+}
+
+.user-info {
+    position: relative;
+}
+.inner-header{
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 80%;
+}
+/*FINE HEADER*/
+/*Hero*/
+.hero{
+    width: 100%;
+    height: 90vh;
+    background-image: url("../images/monster-showdown-picture.jpg");
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 40px;
+}
+
+.hero-logo{
+    width: 60%;
+    height: auto;
+}
+
+.hero-freccia{
+
+    width: 20px;
+    animation-name: frecciaHero;
+    animation-duration: 0.5s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+@keyframes frecciaHero {
+    from {translate: 0 0}
+    to {translate: 0 10px}
+}
+/*FINE HERO*/
+/*SECTION Team build home*/
+.section{
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.section:nth-of-type(even){
+    background-color: #303030;
+}
+.section:nth-of-type(odd){
+    background-color: #101010;
+}
+.team-builder-section img{
+    height: 600px;
+}
+.section h2, .section h4{
+    color: #FFFFFF;
+}
+.stato-text{
+    margin:20px 30px 40px;
+}
+.section-wrap{
+    width: 40%;
+}
+.section-wrap p{
+    margin: 100px 0;
+}
+
+#glossario-section{
+    padding: 50px;
+    text-align: center;
+    background-image: url("../images/monster-showdown-picture-2.jpg");
+    background-size: cover;
+    background-position: center;
+}
+#glossario-section.glossario{
+    display: block;
+}
+
+#glossario-section h2{
+    margin: 20px 0;
+}
+table{
+    background-color: #101010A0;
+    color:#FFFFFF;
+    border-radius: 25px;
+    overflow: hidden;
+    border: solid 3px #A9FFB7;
+}
+table tr td{
+    font-family: 'Montserrat', sans-serif;
+    border: solid 1px #A9FFB7;
+    font-size: 2rem;
+    padding: 20px 10px;
+}
+/*Battle CSS*/
+.container-battleThing{
+    display: flex;
+    height: 85vh;
+    width: 100%;
+}
+#battle{
+    background-color: #101010;
+}
+.battle-container{
+
+    width: 75%;
+    margin: 5px;
+    background-image: url("../images/monster-showdown-picture-2.jpg");
+    background-size: cover;
+    display: flex;
+    padding: 40px;
+    justify-content: space-evenly;
+}
+#log{
+    border-radius: 25px;
+    margin: 5px;
+    height: 100%;
+    width: 20%;
+    background-color: #F1F1F1;
+    display: flex;
+    flex-direction: column;
+}
+.headLog{
+    flex-shrink: 0;
+    border-radius: 25px 25px 0 0;
+    padding: 10px 15px;
+    border-bottom: #101010 2px solid;
+    background-color: #c8c8c8;
+}
+.log-wrapper {
+    overflow-y: scroll;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 10px;
+}
+.log-text p{
+    text-size: 0.5rem;
+    color: #101010;
+}
+.log-text span{
+    color: #A9FFB7;
+}
+
+.boss-container{
+    height: 100%;
+    display: flex;
+    align-items: start;
+}
+.boss-container img, .monster-container img{
+    width: 50%;
+}
+
+.container-MonsterStats{
+    display: none;
+}
+.container-MonsterStats.active-monster{
+    display: flex;
+    align-items: end;
+    height: 100%;
+}
+.stats-monster, #container-bossStats{
+    background-color: #202020;
+    width: 350px;
+    height: 150px;
+    padding: 20px;
+    border-radius: 25px;
+}
+.stats-monster h6, #container-bossStats h6{
+    margin-bottom: 10px;
+}
+.hp-bar-full{
+    width: 100%;
+    height: 20px;
+    background-color: #303030;
+    margin-bottom: 10px;
+    padding: 3px;
+}
+.hp-bar{
+    width: 100%;
+    height: 100%;
+    background-color: #00FF00;
+    transition: 0.5s ease;
+}
+/*user action*/
+/* Aggiornamento larghezza per fare spazio a 3 colonne */
+.monsterMoves, .switch {
+    width: 40%;
+}
+
+.field-stats {
+    width: 24%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.field-stats h5 {
+    padding: 25px 0 10px;
+    text-align: center;
+    color: #FFFFFF;
+}
+
+.stats-box-wrapper {
+    width: 90%;
+    background-color: #232323;
+    border-radius: 25px;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+.monster-live-stats {
+    display: block;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+}
+
+
+.monster-live-stats h6, .boss-live-stats h6 {
+
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.stats-table {
+    width: 100%;
+    border: none;
+    background-color: #303030;
+    border-radius: 12px;
+}
+
+.stats-table tr td {
+    font-size: 1rem;
+    border: none;
+    padding: 6px 12px;
+    text-align: left;
+    color: #FFFFFF;
+}
+
+.stats-table tr td:last-child {
+    text-align: right;
+}
+/*mosse*/
+.container-moves{
+    display: none
+}
+.container-moves.active-moves{
+    display: block;
+}
+.container-moves .moves-layout{
+    margin: 20px;
+    padding: 10px 0 0;
+}
+.container-moves h6{
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.container-moves table{
+    width: 100%;
+    border: none;
+    border-radius: 0px;
+    background-color: #303030;
+}
+.container-moves table tr td{
+    font-size: 1.2rem;
+    border: none;
+    padding: 10px 20px;
+    text-align: center;
+}
+td strong{
+    font-weight: bolder;
+}
+.moves-layout{
+    overflow: hidden;
+    border-radius: 25px;
+    background-color: #232323;
+}
+.monsterMoves h5{
+    display: none;
+    padding: 25px 25px 0;
+}
+
+.monsterMoves h5.active-Title{
+    display: block;
+    text-align: center;
+}
+.user-action.active{
+    display: flex;
+}
+.user-action {
+    display: none;
+    align-items: stretch;
+    gap: 20px;
+    gap: 15px;
+}
+/*Switch menu*/
+.monster-party{
+    display: flex;
+    color :#FFFFFF;
+}
+.head-monster-switch{
+    padding: 25px;
+    background-color: #232323;
+    text-align: center;
+    border-bottom: #000000;
+}
+.body-monster-switch{
+    background-color: #303030;
+}
+.body-monster-switch img{
+    width:80%
+}
+.switch h5{
+    padding: 25px;
+    text-align: center;
+}
+.monster-party-member{
+    margin: 10px 20px;
+    width: 50%;
+    max-width: 250px;
+    max-height: 370px;
+    display: none;
+    border-radius: 25px;
+    overflow: hidden;
+}
+.monster-party-member.active-switch{
+    text-align: center;
+    display: block;
+}
+
+/*Dead Monster Handle*/
+
+.container-DoSwitch{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 100000;
+    background-color: #303030A0;
+}
+.container-DoSwitch.active{
+    display: flex;
+}
+@media (max-width: 1024px) {
+    .boss-container img, .monster-container img{
+        width: 25%;
+    }
+
+    .container-battleThing {
+        flex-direction: column;
+        height: auto;
+    }
+    .battle-container {
+        width: 100%;
+        box-sizing: border-box;
+    }
+    #log {
+        width: 100%;
+        height: 200px;
+        margin: 5px 0;
+    }
+    .monsterMoves, .field-stats, .switch {
+        width: 100%;
+    }
+    .boss-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .battle-container {
+        flex-direction: column-reverse;
+    }
+
+    .boss-container,
+    .container-MonsterStats.active-monster {
+        flex-direction: column;
+        align-items: center;
+        height: auto;
+        text-align: center;
+    }
+
+
+    .boss-container img,
+    .container-MonsterStats img {
+        width: 150px;
+        height: auto;
+        margin-bottom: 15px;
+    }
+
+
+    .stats-monster, #container-bossStats {
+        width: 100%;
+        max-width: 350px;
+        height: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .inner-header {
+        width: 95%;
+    }
+    .hero {
+        height: 70vh;
+    }
+    .battle-container {
+        padding: 10px;
+    }
+    .container-MonsterStats.active-monster {
+        flex-direction: column;
+        align-items: center;
+        height: auto;
+    }
+    .stats-monster, #container-bossStats {
+        width: 90%;
+        height: auto;
+        margin-top: 10px;
+    }
+    .monster-party {
+        flex-direction: column;
+        align-items: center;
+    }
+    .monster-party-member {
+        width: 90%;
+        max-width: none;
+    }
+}
