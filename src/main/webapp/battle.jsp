@@ -16,28 +16,19 @@
 <jsp:include page="/fragments/header.jsp"/>
 <c:choose>
         <c:when test="${TeamSelected != null && BossSelected != null}">
-            <div class="container-DoSwitch">
-                <div>
-                    <h5>Il tuo Mostro è morto, chi entra in campo?</h5>
-                    <div class="monster-party">
-                        <c:forEach items="${TeamSelected.party}" var="monster" varStatus="loop">
-                            <div data-action="substituteDead" data-position="${loop.index}" class="monster-party-member ${monster != TeamSelected.active ? 'active-switch' : ''}">
-                                <div class="head-monster-switch">
-                                    <h6>${monster.nome}</h6>
-                                </div>
-                                <div class="body-monster-switch">
-                                    <img src="${pageContext.request.contextPath}/images/monster/${monster.immagine}">
-                                </div>
-                            </div>
-                        </c:forEach>
-                    </div>
-                </div>
-                </div>
+
 
 
 
             <div class="container-battleThing">
     <div class="battle-container">
+        <div id="log">
+            <div class="headLog"><h4>Battle Log:</h4></div>
+            <div class="log-wrapper">
+                <p class="log-text"></p>
+            </div>
+
+        </div>
             <div class="monster-container">
         <c:forEach items="${TeamSelected.party}" var="monster" varStatus="loop">
                 <div data-position="${loop.index}" class="container-MonsterStats ${monster == TeamSelected.active ? 'active-monster' : ''}">
@@ -69,18 +60,29 @@
             <img src="${pageContext.request.contextPath}/images/boss/${BossSelected.immagine}">
         </div>
     </div>
-            <div id="log">
-                <div class="headLog"><h4>Battle Log:</h4></div>
-                <div class="log-wrapper">
-                    <p class="log-text"></p>
-                </div>
 
-            </div>
-            </div>
+
 
 
 
             <div class="user-action active">
+                <div class="container-DoSwitch">
+                    <div>
+                        <h5>Il tuo Mostro è andato KO, chi entra in campo?</h5>
+                        <div class="monster-party-DoSwitch">
+                            <c:forEach items="${TeamSelected.party}" var="monster" varStatus="loop">
+                                <div data-action="substituteDead" data-position="${loop.index}" class="monster-party-member ${monster != TeamSelected.active ? 'active-switch' : ''}">
+                                    <div class="head-monster-switch">
+                                        <h6>${monster.nome}</h6>
+                                    </div>
+                                    <div class="body-monster-switch">
+                                        <img src="${pageContext.request.contextPath}/images/monster/${monster.immagine}">
+                                    </div>
+                                </div>
+                            </c:forEach>
+                        </div>
+                    </div>
+                </div>
                 <div class="monsterMoves">
                     <c:forEach items="${TeamSelected.party}" var="monster" varStatus="loop">
                         <h5 data-position="${loop.index}" class="${monster == TeamSelected.active ? 'active-Title' : ''}">Cosa farà ${monster.nome}?</h5>
@@ -131,27 +133,6 @@
                     </c:forEach>
                 </div>
 
-                <div class="field-stats">
-                    <h5>Statistiche Creature</h5>
-                    <div class="stats-box-wrapper">
-                        <c:forEach items="${TeamSelected.party}" var="monster">
-                            <div class="monster-live-stats">
-                                <h6>${monster.nome}</h6>
-                                <table class="stats-table">
-                                    <tr>
-                                        <td><strong>Attacco:</strong></td>
-                                        <td>${monster.attacco}</td>
-                                    </tr>
-                                    <tr>
-                                        <td><strong>Difesa:</strong></td>
-                                        <td>${monster.difesa}</td>
-                                    </tr>
-                                </table>
-                            </div>
-                        </c:forEach>
-                    </div>
-                </div>
-
                 <div class="switch">
                     <h5>Vuoi cambiare mostro?</h5>
                     <div class="monster-party">
@@ -168,7 +149,7 @@
                     </div>
                 </div>
             </div>
-
+            </div>
 </c:when>
     <c:otherwise>
         <div>

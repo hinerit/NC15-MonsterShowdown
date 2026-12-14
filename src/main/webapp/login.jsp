@@ -14,13 +14,13 @@
 <jsp:include page="/fragments/header.jsp"/>
 <form action="${pageContext.request.contextPath}/loginServlet" method="post">
     <label for="email">E-mail:</label>
-    <input name="email" type="email" placeholder="la-tua@email.com" required>
+    <input name="email" type="email" placeholder="la-tua@email.com">
     <br>
     <label for="password">Password:</label>
-    <input name="password" type="password" placeholder="password" required>
+    <input name="password" type="password" placeholder="password"
     <br>
     <label for="nome">Nome:</label>
-    <input name="nome" type="text" placeholder="Pippo" required>
+    <input name="nome" type="text" placeholder="Pippo">
     <button value="submit">Login</button>
 </form>
 </body>

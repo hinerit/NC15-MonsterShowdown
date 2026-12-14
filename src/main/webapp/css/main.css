@@ -199,18 +199,21 @@ table tr td{
     display: flex;
     height: 85vh;
     width: 100%;
+    overflow: hidden;
 }
 #battle{
-    background-color: #101010;
-}
-.battle-container{
-
-    width: 75%;
-    margin: 5px;
     background-image: url("../images/monster-showdown-picture-2.jpg");
     background-size: cover;
+}
+.battle-container{
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    height: 100%;
+    margin: 5px;
+    box-sizing: border-box;
     display: flex;
-    padding: 40px;
+    padding: 20px;
     justify-content: space-evenly;
 }
 #log{
@@ -230,14 +233,13 @@ table tr td{
     background-color: #c8c8c8;
 }
 .log-wrapper {
-    overflow-y: scroll;
     flex: 1;
     min-height: 0;
     overflow-y: auto;
     padding: 10px;
 }
 .log-text p{
-    text-size: 0.5rem;
+    font-size: 0.9rem;
     color: #101010;
 }
 .log-text span{
@@ -285,9 +287,8 @@ table tr td{
     transition: 0.5s ease;
 }
 /*user action*/
-/* Aggiornamento larghezza per fare spazio a 3 colonne */
 .monsterMoves, .switch {
-    width: 40%;
+    width: 100%;
 }
 
 .field-stats {
@@ -350,12 +351,14 @@ table tr td{
     display: block;
 }
 .container-moves .moves-layout{
-    margin: 20px;
-    padding: 10px 0 0;
+    margin: 6px 0;
+    padding: 6px 8px 4px;
+    border-radius: 16px;
 }
 .container-moves h6{
     text-align: center;
-    margin-bottom: 10px;
+    font-size: 1.15rem;
+    margin-bottom: 4px;
 }
 
 .container-moves table{
@@ -365,9 +368,9 @@ table tr td{
     background-color: #303030;
 }
 .container-moves table tr td{
-    font-size: 1.2rem;
+    font-size: 0.85rem;
     border: none;
-    padding: 10px 20px;
+    padding: 3px 6px;
     text-align: center;
 }
 td strong{
@@ -380,7 +383,8 @@ td strong{
 }
 .monsterMoves h5{
     display: none;
-    padding: 25px 25px 0;
+    padding: 4px 8px 2px;
+    font-size: 1.35rem;
 }
 
 .monsterMoves h5.active-Title{
@@ -389,41 +393,60 @@ td strong{
 }
 .user-action.active{
     display: flex;
+    flex-direction: column;
 }
 .user-action {
+    flex: 0 0 380px;
+    width: 380px;
+    max-width: 380px;
+    height: 100%;
+    max-height: 85vh;
+    box-sizing: border-box;
+    padding: 10px 14px;
+    background-color: #303030A0;
     display: none;
     align-items: stretch;
-    gap: 20px;
-    gap: 15px;
+    gap: 8px;
+    overflow-y: auto;
 }
 /*Switch menu*/
-.monster-party{
+.monster-party, .monster-party-DoSwitch{
     display: flex;
+    justify-content: center;
+    gap: 10px;
     color :#FFFFFF;
 }
 .head-monster-switch{
-    padding: 25px;
+    padding: 6px 8px;
     background-color: #232323;
     text-align: center;
     border-bottom: #000000;
 }
+.head-monster-switch h6{
+    font-size: 1rem;
+    margin: 0;
+}
 .body-monster-switch{
     background-color: #303030;
+    padding: 4px;
 }
 .body-monster-switch img{
-    width:80%
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
 }
 .switch h5{
-    padding: 25px;
+    padding: 6px 8px 4px;
+    font-size: 1.3rem;
     text-align: center;
 }
 .monster-party-member{
-    margin: 10px 20px;
-    width: 50%;
-    max-width: 250px;
-    max-height: 370px;
+    margin: 4px 0;
+    width: 45%;
+    max-width: 150px;
+    max-height: 150px;
     display: none;
-    border-radius: 25px;
+    border-radius: 14px;
     overflow: hidden;
 }
 .monster-party-member.active-switch{
@@ -456,10 +479,15 @@ td strong{
     .container-battleThing {
         flex-direction: column;
         height: auto;
+        overflow: visible;
     }
     .battle-container {
         width: 100%;
+        height: auto;
+        flex: none;
         box-sizing: border-box;
+        flex-direction: column-reverse;
+        padding: 20px;
     }
     #log {
         width: 100%;
@@ -469,16 +497,21 @@ td strong{
     .monsterMoves, .field-stats, .switch {
         width: 100%;
     }
+    .user-action {
+        flex: none;
+        width: 100%;
+        max-width: none;
+        height: auto;
+        max-height: none;
+        overflow-y: visible;
+    }
     .boss-container {
         flex-direction: column;
         align-items: center;
+        height: auto;
+        text-align: center;
     }
 
-    .battle-container {
-        flex-direction: column-reverse;
-    }
-
-    .boss-container,
     .container-MonsterStats.active-monster {
         flex-direction: column;
         align-items: center;
@@ -522,12 +555,13 @@ td strong{
         height: auto;
         margin-top: 10px;
     }
-    .monster-party {
+    .monster-party, .monster-party-DoSwitch {
         flex-direction: column;
         align-items: center;
     }
     .monster-party-member {
         width: 90%;
         max-width: none;
+        max-height: none;
     }
 }

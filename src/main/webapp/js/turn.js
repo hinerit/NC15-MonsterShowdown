@@ -24,7 +24,12 @@ function initBattleEvents() {
         const dataPosition = actionElement.getAttribute('data-position');
         //Gestione Switch Dead
         if (actionType === "substituteDead") {
-            const substituteMon = event.target.constructor('.sub-dead');
+
+            const nomeMostro = actionElement.querySelector('h6')?.innerText;
+
+            console.log(`Switch mostro -> Posizione target: ${dataPosition}, Nome: ${nomeMostro}`);
+            await sleep(2000);
+            document.querySelector(".user-action").classList.toggle("active");
 
         }
         // GESTIONE SELEZIONE MOSSA
@@ -39,6 +44,8 @@ function initBattleEvents() {
 
             // Invia la mossa selezionata alla servlet
             sendTurnAction("move", parseInt(dataMove), parseInt(dataPosition));
+            await sleep(2000);
+            document.querySelector(".user-action").classList.toggle("active");
         }
 
         // GESTIONE SOSTITUZIONE MOSTRO (SWITCH)
@@ -50,9 +57,10 @@ function initBattleEvents() {
 
             // Invia la richiesta di switch alla servlet
             sendTurnAction("switch", parseInt(dataPosition), parseInt(dataPosition));
+            await sleep(2000);
+            document.querySelector(".user-action").classList.toggle("active");
         }
-        await sleep(2000);
-        document.querySelector(".user-action").classList.toggle("active");
+
     });
 }
 
@@ -371,8 +379,8 @@ function setActiveMonsterUI(newIndex) {
     if (newMovesTitle) newMovesTitle.classList.add('active-Title');
     const newMoves = document.querySelector(`[data-position="`+ newIndex +`"].container-moves`)
     if (newMoves) newMoves.classList.add('active-moves');
-    const newSwitch = document.querySelector(`[data-position="`+ newIndex +`"].monster-party-member`)
-    if (newSwitch) newSwitch.classList.remove('active-switch');
+    const newSwitch = document.querySelectorAll(`[data-position="`+ newIndex +`"].monster-party-member`)
+    if (newSwitch) newSwitch.forEach(el => el.classList.remove('active-switch'));
 }
 
 function handleBattleState(state) {
