@@ -99,7 +99,7 @@ public class TurnHandler {
         }else if (boss.getHp()<=0){
             turn = turn + "\"Win\", \"Switch-in\" : false, \"logPhase\" : \"Hai Vinto!\"}";
         } else{
-            turn = turn +"\"OnGoing\", \"Switch-in\" : false, \"logPhase\" : \"Continua\"} ";
+            turn = turn +"\"OnGoing\", \"Switch-in\" : false, \"logPhase\" : \"</br> \"} ";
         }
         //FINE FASE CHECK MORTI
 
@@ -165,7 +165,7 @@ public class TurnHandler {
         }else if (boss.getHp()<=0){
             turn = turn + "\"Win\", \"Switch-in\" : false, \"logPhase\" : \"Hai Vinto!\"}";
         } else{
-            turn = turn +"\"OnGoing\", \"Switch-in\" : false, \"logPhase\" : \"Continua\"} ";
+            turn = turn +"\"OnGoing\", \"Switch-in\" : false, \"logPhase\" : \"</br> \"} ";
         }
         //FINE FASE CHECK MORTI 2
 
@@ -249,7 +249,7 @@ public class TurnHandler {
         }else if (boss.getHp()<=0){
             turn = turn + "\"Win\", \"Switch-in\" : false, \"logPhase\" : \"Hai Vinto!\"}";
         } else{
-            turn = turn +"\"OnGoing\", \"Switch-in\" : false, \"logPhase\" : \"Continua\"} ";
+            turn = turn +"\"OnGoing\", \"Switch-in\" : false, \"logPhase\" : \"</br> \"} ";
         }
         //FINE FASE CHECK MORTI 2
 
@@ -321,7 +321,7 @@ public class TurnHandler {
         }else if (boss.getHp()<=0){
             turn = turn + "\"Win\", \"Switch-in\" : false, \"logPhase\" : \"Hai Vinto!\"}";
         } else{
-            turn = turn +"\"OnGoing\", \"Switch-in\" : false, \"logPhase\" : \"Continua\"} ";
+            turn = turn +"\"OnGoing\", \"Switch-in\" : false, \"logPhase\" : \" </br>\"} ";
         }
         //FINE FASE CHECK MORTI
 
@@ -388,7 +388,7 @@ public class TurnHandler {
         }else if (boss.getHp()<=0){
             turn = turn + "\"Win\", \"Switch-in\" : false, \"logPhase\" : \"Hai Vinto!\"}";
         } else{
-            turn = turn +"\"OnGoing\", \"Switch-in\" : false, \"logPhase\" : \"Continua\"} ";
+            turn = turn +"\"OnGoing\", \"Switch-in\" : false, \"logPhase\" : \"</br> \"} ";
         }
         //FINE FASE CHECK MORTI 2
 
@@ -472,7 +472,7 @@ turn = turn + "\"LogEndTurnMonster\" : \"";
         }else if (boss.getHp()<=0){
             turn = turn + "\"Win\", \"Switch-in\" : false, \"logPhase\" : \"Hai Vinto!\"}";
         } else{
-            turn = turn +"\"OnGoing\", \"Switch-in\" : false, \"logPhase\" : \"Continua\"} ";
+            turn = turn +"\"OnGoing\", \"Switch-in\" : false, \"logPhase\" : \"</br> \"} ";
         }
         //FINE FASE CHECK MORTI 2
 

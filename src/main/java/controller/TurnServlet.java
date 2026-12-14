@@ -28,7 +28,7 @@ public class TurnServlet extends HttpServlet {
 
         if (turnHandler == null) {
             response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
-            out.write("{\"errore\": \"SessioneScaduta\", \"messaggio\": \"TurnHandler non inizializzato.\"}");
+            out.write("{\"errore\": \"SessioneScaduta\", \"messaggio\": \"Sessione Scaduta, riprovare.\"}");
             return;
         }
 
@@ -48,7 +48,7 @@ public class TurnServlet extends HttpServlet {
 
         if (action == null || valueStr == null) {
             response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
-            out.write("{\"errore\": \"PayloadNonValido\", \"messaggio\": \"Formato JSON non riconosciuto.\"}");
+            out.write("{\"errore\": \"Json non valido\", \"messaggio\": \"Formato JSON non riconosciuto.\"}");
             return;
         }
 

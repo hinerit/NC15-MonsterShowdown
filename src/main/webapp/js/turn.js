@@ -7,61 +7,61 @@ document.addEventListener("DOMContentLoaded", () => {
 
 function initBattleEvents() {
     const userActionContainer = document.querySelector('.user-action');
-
+    const userActionsContainer = document.querySelectorAll('[data-action]')
 
     if (!userActionContainer) {
         console.warn("Contenitore .user-action non trovato nella pagina.");
         return;
     }
+userActionsContainer.forEach( el => el.addEventListener('click', async function (event) {
+    document.querySelector(".user-action").classList.remove("active");
+    // Trova l'elemento cliccato (o il suo antenato) che possiede l'attributo data-action
+    const actionElement = event.target.closest('[data-action]');
+    if (!actionElement) return;
 
-    userActionContainer.addEventListener('click', async function (event) {
-        document.querySelector(".user-action").classList.toggle("active");
-        // Trova l'elemento cliccato (o il suo antenato) che possiede l'attributo data-action
-        const actionElement = event.target.closest('[data-action]');
-        if (!actionElement) return;
+    const actionType = actionElement.getAttribute('data-action');
+    const dataPosition = actionElement.getAttribute('data-position');
+    //Gestione Switch Dead
+    if (actionType === "substituteDead") {
+        document.querySelector(".container-DoSwitch").classList.toggle("active");
+        const nomeMostro = actionElement.querySelector('h6')?.innerText;
 
-        const actionType = actionElement.getAttribute('data-action');
-        const dataPosition = actionElement.getAttribute('data-position');
-        //Gestione Switch Dead
-        if (actionType === "substituteDead") {
+        console.log(`Switch mostro -> Posizione target: ${dataPosition}, Nome: ${nomeMostro}`);
 
-            const nomeMostro = actionElement.querySelector('h6')?.innerText;
+        // Invia la richiesta di switch alla servlet
+        sendTurnAction("substituteDead", parseInt(dataPosition), parseInt(dataPosition));
+        await sleep(2000);
+    }
+    // GESTIONE SELEZIONE MOSSA
+    if (actionType === "moves") {
+        const moveLayout = event.target.closest('.moves-layout');
+        if (!moveLayout) return;
 
-            console.log(`Switch mostro -> Posizione target: ${dataPosition}, Nome: ${nomeMostro}`);
-            await sleep(2000);
-            document.querySelector(".user-action").classList.toggle("active");
+        const dataMove = moveLayout.getAttribute('data-move');
+        const nomeMossa = moveLayout.querySelector('h6')?.innerText;
 
-        }
-        // GESTIONE SELEZIONE MOSSA
-        if (actionType === "moves") {
-            const moveLayout = event.target.closest('.moves-layout');
-            if (!moveLayout) return;
+        console.log(`Esecuzione mossa -> Posizione mostro: ${dataPosition}, Data-Move: ${dataMove}, Nome: ${nomeMossa}`);
 
-            const dataMove = moveLayout.getAttribute('data-move');
-            const nomeMossa = moveLayout.querySelector('h6')?.innerText;
+        // Invia la mossa selezionata alla servlet
+        sendTurnAction("move", parseInt(dataMove), parseInt(dataPosition));
+        await sleep(2000);
 
-            console.log(`Esecuzione mossa -> Posizione mostro: ${dataPosition}, Data-Move: ${dataMove}, Nome: ${nomeMossa}`);
+    }
 
-            // Invia la mossa selezionata alla servlet
-            sendTurnAction("move", parseInt(dataMove), parseInt(dataPosition));
-            await sleep(2000);
-            document.querySelector(".user-action").classList.toggle("active");
-        }
+    // GESTIONE SOSTITUZIONE MOSTRO (SWITCH)
+    if (actionType === "switch") {
 
-        // GESTIONE SOSTITUZIONE MOSTRO (SWITCH)
-        if (actionType === "switch") {
+        const nomeMostro = actionElement.querySelector('h6')?.innerText;
 
-            const nomeMostro = actionElement.querySelector('h6')?.innerText;
+        console.log(`Switch mostro -> Posizione target: ${dataPosition}, Nome: ${nomeMostro}`);
 
-            console.log(`Switch mostro -> Posizione target: ${dataPosition}, Nome: ${nomeMostro}`);
+        // Invia la richiesta di switch alla servlet
+        sendTurnAction("switch", parseInt(dataPosition), parseInt(dataPosition));
+        await sleep(2000);
 
-            // Invia la richiesta di switch alla servlet
-            sendTurnAction("switch", parseInt(dataPosition), parseInt(dataPosition));
-            await sleep(2000);
-            document.querySelector(".user-action").classList.toggle("active");
-        }
-
-    });
+    }
+    document.querySelector(".user-action").classList.add("active");
+}))
 }
 
 /**
@@ -125,10 +125,9 @@ async function handleTurnResponse(jsonResponse, position, actionType) {
 
         if (userPhase.logPhase) {
             appendBattleLog(userPhase.logPhase);
-
         }
         await sleep(500);
-        if (actionType !== "switch") {
+        if (actionType !== "switch" && actionType !== "substituteDead") {
             // --- Aggiornamento HP del mostro utente ---
             if (userPhase.MonsterHp !== undefined && userPhase.MonsterMaxHp !== undefined) {
                 updateMonsterHPUI(userPhase.MonsterHp, userPhase.MonsterMaxHp);
@@ -143,6 +142,9 @@ async function handleTurnResponse(jsonResponse, position, actionType) {
 
         } else {
             setActiveMonsterUI(position);
+        }
+        if (actionType === "substituteDead"){
+            return
         }
 
     }
@@ -164,15 +166,11 @@ async function handleTurnResponse(jsonResponse, position, actionType) {
         if (death1["Switch-in"] !== undefined) {
             const needSwitch = death1["Switch-in"];
             if (needSwitch) {
-                // AGGIUNGI QUI IL TUO CODICE (es. abilita modal o seleziona mostro)
-            }
+                console.log("chiamo deadSwitch");
+                DeadSwitch(position);
+                }
         }
 
-        // --- Log della fase di morte 1 ---
-        if (death1.logPhase) {
-            if(death1.BattleState !== "Win" || death1.BattleState !=="Lose")
-                appendBattleLog(death1.logPhase);
-        }
     }
 
     // =========================================================================
@@ -237,14 +235,11 @@ async function handleTurnResponse(jsonResponse, position, actionType) {
         if (death2["Switch-in"] !== undefined) {
             const needSwitch = death2["Switch-in"];
             if (needSwitch) {
-                // AGGIUNGI QUI IL TUO CODICE
+                console.log("chiamo deadSwitch");
+                DeadSwitch(position);
             }
         }
 
-        if (death2.logPhase) {
-            if(death2.BattleState !== "Win" || death2.BattleState !=="Lose")
-                appendBattleLog(death2.logPhase);
-        }
     }
 
     // =========================================================================
@@ -296,7 +291,8 @@ async function handleTurnResponse(jsonResponse, position, actionType) {
         if (deathEnd["Switch-in"] !== undefined) {
             const needSwitch = deathEnd["Switch-in"];
             if (needSwitch) {
-                // AGGIUNGI QUI IL TUO CODICE
+                console.log("chiamo deadSwitch");
+                DeadSwitch(position);
             }
         }
 
@@ -327,7 +323,23 @@ async function handleTurnResponse(jsonResponse, position, actionType) {
 // =============================================================================
 // FUNZIONI SUPPORTO AGGIORNAMENTO INTERFACCIA (DOM)
 // =============================================================================
+function DeadSwitch(position){
 
+    const newStats = document.querySelector(`[data-position="`+ position +`"].container-MonsterStats`);
+    if (newStats) newStats.classList.add('death');
+
+    const newMovesTitle = document.querySelector(`.monsterMoves h5[data-position="`+ position +`"]`);
+    if (newMovesTitle) newMovesTitle.classList.add('death');
+
+    const newMoves = document.querySelector(`[data-position="`+ position +`"].container-moves`)
+    if (newMoves) newMoves.classList.add('death');
+
+    const newSwitch = document.querySelectorAll(`[data-position="`+ position +`"].monster-party-member`)
+    if (newSwitch) newSwitch.forEach(el => el.classList.add('death'));
+
+    const switchPanel = document.querySelector(".container-DoSwitch");
+    if(switchPanel) switchPanel.classList.add("active");
+}
 function appendBattleLog(message) {
     if (!message || message.trim() === "") return;
     const logWrapper = document.querySelector('.log-wrapper');

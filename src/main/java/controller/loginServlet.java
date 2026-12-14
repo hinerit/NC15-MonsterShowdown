@@ -15,7 +15,7 @@ public class loginServlet extends HttpServlet {
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         HttpSession session = req.getSession();
         session.setAttribute("UtenteLoggato", new UtenteBean("Jojo", 2, true));
-        Monster drago1 = new Monster(1, 1, "Un drago molto Forte","Ghost.png" ,9990,90,90,"Drago" );
+        Monster drago1 = new Monster(1, 1, "Un drago molto Forte","Ghost.png" ,1,90,90,"Drago" );
         Monster fantasma = new Monster(2, 1, "Un Fantasma Spaventoso","Ghost.png" ,19920,80,90,"Fantasma" );
         Monster drago3 = new Monster(1, 1, "Un drago molto Forte","Ghost.png" ,9990,90,90,"Drago" );
 
