@@ -36,7 +36,7 @@
     <div class="section-wrap">
         <h2>Sconfiggi i Boss!</h2>
         <p>Hai creato il tuo team? Ora prova a farlo brillare in una boss battle per sbloccare nuovi Mostri!</p>
-        <a class="button" href="${pageContext.request.contextPath}/battle.jsp" title="Go to Boss Battle">Sconfiggi un Boss!</a>
+        <a class="button" href="${pageContext.request.contextPath}/battle" title="Go to Boss Battle">Sconfiggi un Boss!</a>
     </div>
 </div>
 <div class="boss-section section" id="glossario-section">

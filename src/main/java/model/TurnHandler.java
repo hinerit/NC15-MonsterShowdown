@@ -145,7 +145,7 @@ public class TurnHandler {
             }else if(move.getTipo().equals("Heal")){
                 turn = turn + boss.getNome() + move.getMessaggio() + "\",";
             }
-            int damageToMonster = boss.usaMossa(turnNumber%4,team.getActive());
+            int damageToMonster = boss.usaMossa(routineBoss.get(turnNumber % 4),team.getActive());
             team.getActive().getDamage(damageToMonster);
             turn = turn + "\"MonsterMaxHp\": " +team.getActive().getMaxHp() + ", \"BossMaxHP\": " + boss.getMaxHp()+",";
             turn = turn + "\"MonsterHp\": " +team.getActive().getHp() + ", \"BossHP\": " + boss.getHp();
@@ -368,7 +368,7 @@ public class TurnHandler {
         }else if(move.getTipo().equals("Heal")){
             turn = turn + boss.getNome() +" "+ move.getMessaggio() + "\",";
         }
-        int damageToMonster = boss.usaMossa(turnNumber%4,team.getActive());
+        int damageToMonster = boss.usaMossa(routineBoss.get(turnNumber % 4),team.getActive());
         team.getActive().getDamage(damageToMonster);
         turn = turn + "\"MonsterMaxHp\": " +team.getActive().getMaxHp() + ", \"BossMaxHP\": " + boss.getMaxHp()+",";
         turn = turn + "\"MonsterHp\": " +team.getActive().getHp() + ", \"BossHP\": " + boss.getHp();

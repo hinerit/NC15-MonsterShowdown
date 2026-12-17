@@ -10,7 +10,7 @@ import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 
 @WebServlet("/home")
-public class homeServlet extends HttpServlet {
+public class homeController extends HttpServlet {
 
 
     @Override

@@ -12,7 +12,7 @@
 <body>
 <jsp:include page="/fragments/pop-up.jsp"/>
 <jsp:include page="/fragments/header.jsp"/>
-<form action="${pageContext.request.contextPath}/loginServlet" method="post">
+<form action="${pageContext.request.contextPath}/loginController" method="post">
     <label for="email">E-mail:</label>
     <input name="email" type="email" placeholder="la-tua@email.com">
     <br>

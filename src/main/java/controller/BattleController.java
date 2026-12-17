@@ -9,12 +9,12 @@ import jakarta.servlet.http.HttpSession;
 import model.*;
 
 import java.io.IOException;
-@WebServlet("/loginServlet")
-public class loginServlet extends HttpServlet {
+
+@WebServlet("/battle")
+public class BattleController extends HttpServlet {
     @Override
-    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         HttpSession session = req.getSession();
-        session.setAttribute("UtenteLoggato", new UtenteBean("Jojo", 2, true));
         Monster drago1 = new Monster(1, 1, "Un drago molto Forte","Ghost.png" ,1,90,90,"Drago" );
         Monster fantasma = new Monster(2, 1, "Un Fantasma Spaventoso","Ghost.png" ,19920,80,90,"Fantasma" );
         Monster drago3 = new Monster(1, 1, "Un drago molto Forte","Ghost.png" ,9990,90,90,"Drago" );
@@ -35,13 +35,13 @@ public class loginServlet extends HttpServlet {
         team.addToParty(fantasma);
         team.addToParty(drago3);
         session.setAttribute("TeamSelected", team);
-        Boss bossfight = new Boss(3, 1, "Un drago molto Forte","Ghost.png" ,500,90,90,"DragoBoss",false);
-        bossfight.addMossa(sparaFiamme);
+        Boss bossfight = new Boss(3, 1, "Un drago molto Forte","scarecrow.png" ,500,90,90,"DragoBoss",false);
         bossfight.addMossa(sparaFiamme);
         bossfight.addMossa(protezione);
         bossfight.addMossa(acquaSanta);
+        bossfight.addMossa(sparaFiamme);
         session.setAttribute("BossSelected",bossfight);
         session.setAttribute("TurnHandler",new TurnHandler(team,bossfight));
-        req.getRequestDispatcher("/home").forward(req,resp);
+        req.getRequestDispatcher("/battle.jsp").forward(req,resp);
     }
 }
